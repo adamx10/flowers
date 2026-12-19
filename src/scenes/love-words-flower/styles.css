@@ -1,0 +1,10 @@
+.scene-love-words {
+  position: fixed;
+  inset: 0;
+  background: #050205;
+  overflow: hidden;
+}
+.scene-love-words canvas {
+  display: block;
+  touch-action: none;
+}
