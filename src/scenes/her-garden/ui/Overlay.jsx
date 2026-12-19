@@ -10,8 +10,6 @@ const Icon = {
 
 export default function Overlay() {
   const { started, scrolled, focus, sound, set } = useValley()
-  const scrollDone = scrolled >= 0.96
-  const showAdamFlower = Boolean(focus && scrollDone)
   const toggleSound = () => { setAmbience(!sound); set({ sound: !sound }) }
   const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())
 
@@ -32,23 +30,9 @@ export default function Overlay() {
         <span>Scroll to wander · tap a flower</span>
       </div>
 
-      <div className={`scroll-hint end-hint ${started && scrollDone && !focus ? 'on' : ''}`}>
-        <span>Tap any flower</span>
-      </div>
-
       <div className="journey" aria-hidden="true"><span style={{ transform: `scaleY(${scrolled})` }} /></div>
 
-      <div className={`focus-card ${focus && !showAdamFlower ? 'on' : ''}`}>
-        {focus && !showAdamFlower && (
-          <>
-            <strong>{focus.name}</strong>
-            <em>{focus.latin}</em>
-            <button className="pill" onClick={() => set({ focus: null })}>Return to the path</button>
-          </>
-        )}
-      </div>
-
-      {showAdamFlower && <AdamFlower onClose={() => set({ focus: null })} />}
+      {focus && <AdamFlower onClose={() => set({ focus: null })} />}
     </div>
   )
 }

@@ -17,7 +17,7 @@ export default function AdamFlower({ onClose }) {
       className="adam-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label="Flower for adam"
+      aria-label="Flower for eya_x10"
       onClick={onClose}
     >
       <div className="adam-stage" onClick={(e) => e.stopPropagation()}>
@@ -101,11 +101,11 @@ export default function AdamFlower({ onClose }) {
             ))}
           </g>
 
-          <circle r="76" fill="url(#hg-center-core)" opacity="0.96" />
-          <circle r="76" fill="none" stroke="rgba(255,244,200,0.65)" strokeWidth="2" />
+          <circle r="88" fill="url(#hg-center-core)" opacity="0.96" />
+          <circle r="88" fill="none" stroke="rgba(255,244,200,0.65)" strokeWidth="2" />
         </svg>
 
-        <span className="adam-name">adam</span>
+        <span className="adam-name">eya_x10</span>
 
         <button type="button" className="pill adam-close" onClick={onClose}>
           Return to the garden
