@@ -1,5 +1,6 @@
 import { useValley } from '../store'
 import { setAmbience } from '../audio/ambience'
+import AdamFlower from './AdamFlower'
 
 const Icon = {
   soundOn: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" /></svg>,
@@ -9,6 +10,8 @@ const Icon = {
 
 export default function Overlay() {
   const { started, scrolled, focus, sound, set } = useValley()
+  const scrollDone = scrolled >= 0.96
+  const showAdamFlower = Boolean(focus && scrollDone)
   const toggleSound = () => { setAmbience(!sound); set({ sound: !sound }) }
   const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())
 
@@ -29,10 +32,14 @@ export default function Overlay() {
         <span>Scroll to wander · tap a flower</span>
       </div>
 
+      <div className={`scroll-hint end-hint ${started && scrollDone && !focus ? 'on' : ''}`}>
+        <span>Tap any flower</span>
+      </div>
+
       <div className="journey" aria-hidden="true"><span style={{ transform: `scaleY(${scrolled})` }} /></div>
 
-      <div className={`focus-card ${focus ? 'on' : ''}`}>
-        {focus && (
+      <div className={`focus-card ${focus && !showAdamFlower ? 'on' : ''}`}>
+        {focus && !showAdamFlower && (
           <>
             <strong>{focus.name}</strong>
             <em>{focus.latin}</em>
@@ -40,6 +47,8 @@ export default function Overlay() {
           </>
         )}
       </div>
+
+      {showAdamFlower && <AdamFlower onClose={() => set({ focus: null })} />}
     </div>
   )
 }

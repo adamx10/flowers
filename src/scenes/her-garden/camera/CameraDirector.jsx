@@ -201,7 +201,9 @@ export default function CameraDirector() {
     }
     camera.position.copy(s.pos)
     camera.lookAt(s.look)
-    if (Math.abs(useValley.getState().scrolled - s.p) > 0.01) useValley.getState().set({ scrolled: s.p })
+    if (Math.abs(useValley.getState().scrolled - s.p) > 0.01 || (s.p >= 0.99 && useValley.getState().scrolled < 1)) {
+      useValley.getState().set({ scrolled: s.p >= 0.99 ? 1 : s.p })
+    }
   })
   return null
 }

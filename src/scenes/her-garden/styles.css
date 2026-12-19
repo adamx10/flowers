@@ -54,4 +54,148 @@
   .scene-her-garden .focus-card .pill { width: auto; padding: 0 16px; }
   .scene-her-garden .journey { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .scene-her-garden .dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene-her-garden .dot,
+  .scene-her-garden .adam-overlay,
+  .scene-her-garden .adam-stage,
+  .scene-her-garden .adam-ring,
+  .scene-her-garden .adam-name,
+  .scene-her-garden .adam-sparkle {
+    animation: none !important;
+  }
+}
+
+.scene-her-garden .end-hint {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  background: rgba(18, 28, 24, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  padding: 8px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.scene-her-garden .adam-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(48, 12, 30, 0.56), rgba(8, 10, 18, 0.78));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: hg-fade-in 0.45s ease both;
+}
+
+.scene-her-garden .adam-stage {
+  position: relative;
+  width: min(82vw, 70vh, 480px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  animation: hg-bloom-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scene-her-garden .adam-glow {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 150, 0.55), rgba(243, 122, 168, 0.32) 48%, transparent 74%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.scene-her-garden .adam-flower-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 20px 38px rgba(15, 4, 12, 0.48));
+}
+
+.scene-her-garden .adam-ring {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+}
+
+.scene-her-garden .adam-ring-outer {
+  animation: hg-petal-open 1s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards, hg-slow-spin 42s linear 1.05s infinite;
+}
+
+.scene-her-garden .adam-ring-mid {
+  animation: hg-petal-open 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.16s backwards, hg-slow-spin-rev 34s linear 1.11s infinite;
+}
+
+.scene-her-garden .adam-ring-inner {
+  animation: hg-petal-open 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s backwards;
+}
+
+.scene-her-garden .adam-name {
+  position: absolute;
+  font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(54px, 13vw, 94px);
+  line-height: 1;
+  color: #4f1d0d;
+  text-shadow: 0 2px 12px rgba(255, 245, 200, 0.85), 0 0 26px rgba(255, 214, 120, 0.65);
+  letter-spacing: 0.02em;
+  user-select: none;
+  pointer-events: none;
+  transform: translateY(4px);
+  animation: hg-name-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.scene-her-garden .adam-close {
+  position: absolute;
+  bottom: -44px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.scene-her-garden .adam-sparkle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, #ffd36e 45%, transparent 72%);
+  box-shadow: 0 0 14px rgba(255, 224, 130, 0.9);
+  pointer-events: none;
+  animation: hg-twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes hg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hg-bloom-in {
+  from { opacity: 0; transform: scale(0.55) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes hg-petal-open {
+  from { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes hg-name-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.88); }
+  to { opacity: 1; transform: translateY(4px) scale(1); }
+}
+
+@keyframes hg-slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hg-slow-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hg-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(calc(var(--s, 1) * 0.75)); }
+  50% { opacity: 1; transform: scale(calc(var(--s, 1) * 1.25)); }
+}
